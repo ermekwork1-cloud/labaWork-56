@@ -1,20 +1,56 @@
 import './App.css'
+import meatImage from './assets/photo_2026-05-06_17-00-53.jpg';
+import cheeseImage from './assets/photo_2026-05-06_17-01-25.jpg';
+import saladImage from './assets/photo_2026-05-06_17-01-31.jpg';
+import baconImage from './assets/photo_2026-05-06_17-01-35.jpg';
+import {useState} from "react";
+interface IngredientsProps {
+    name: string,
+    price: number,
+    image: string,
+    id: string,
+}
+
+interface IngredientsState {
+    name: string,
+    count: number,
+}
+
+const ingredientsForBurger: IngredientsProps[] = [
+    {name: 'Meat', price: 80, image: meatImage, id: crypto.randomUUID()},
+    {name: 'Cheese', price: 50, image: cheeseImage, id: crypto.randomUUID()},
+    {name: 'salad', price: 10, image: saladImage, id: crypto.randomUUID()},
+    {name: 'bacon', price: 60, image: baconImage, id: crypto.randomUUID()}
+]
 
 const App = () => {
+    const [ingredients, setIngredients] = useState<IngredientsState[]>([
+        {name: 'Meat', count: 0,},
+        {name: 'Cheese', count: 0,},
+        {name: 'salad', count: 0,},
+        {name: 'bacon', count: 0,},
+    ]);
 
   return (
-      <div className="Burger">
-          <div className="BreadTop">
-              <div className="Seeds1"></div>
-              <div className="Seeds2"></div>
+      <div className='Container'>
+          <div className='Ingredients'>
+              {ingredientsForBurger.map(ingredient => (
+                <div className={'Products'} key={ingredient.id}>
+                    <img src={ingredient.image} alt={ingredient.name}/>
+                    <p>{ingredient.name}: Price = {ingredient.price}</p>
+                </div>
+              ))}
           </div>
-          <div className="Salad"></div>
-          <div className="Cheese"></div>
-          <div className="Cheese"></div>
-          <div className="Cheese"></div>
-          <div className="Meat"></div>
-          <div className="BreadBottom"></div>
+          <div className="Burger">
+              <div className="BreadTop">
+                  <div className="Seeds1"></div>
+                  <div className="Seeds2"></div>
+              </div>
+              <div className="Meat"></div>
+              <div className="BreadBottom"></div>
+          </div>
       </div>
+
   )
 };
 

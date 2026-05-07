@@ -127,3 +127,32 @@
         height: 600px;
     }
 }
+
+.Container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.Ingredients {
+    padding: 10px;
+}
+
+.Burger {
+    border: 2px solid #ccc;
+}
+
+.Products {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+.Products img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+}
