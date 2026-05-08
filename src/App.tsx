@@ -19,7 +19,7 @@ interface IngredientsState {
 const ingredientsForBurger: IngredientsProps[] = [
     {name: 'Meat', price: 80, image: meatImage, id: crypto.randomUUID()},
     {name: 'Cheese', price: 50, image: cheeseImage, id: crypto.randomUUID()},
-    {name: 'salad', price: 10, image: saladImage, id: crypto.randomUUID()},
+    {name: 'Salad', price: 10, image: saladImage, id: crypto.randomUUID()},
     {name: 'bacon', price: 60, image: baconImage, id: crypto.randomUUID()}
 ]
 
@@ -27,26 +27,55 @@ const App = () => {
     const [ingredients, setIngredients] = useState<IngredientsState[]>([
         {name: 'Meat', count: 0,},
         {name: 'Cheese', count: 0,},
-        {name: 'salad', count: 0,},
+        {name: 'Salad', count: 0,},
         {name: 'bacon', count: 0,},
     ]);
+
+    const addIngredients = (name: string) => {
+        setIngredients(prevState => prevState.map(product => {
+            if (product.name === name)
+                return {
+                ...product,
+                count: product.count + 1,
+            }
+            return product
+        }))
+    }
+
+    const removeIngredients = (name: string) => {
+        setIngredients(prevState => prevState.map(product => {
+            if (product.name === name && product.count > 0)
+                return {
+                    ...product,
+                    count: product.count - 1,
+                }
+            return product
+        }))
+    }
 
   return (
       <div className='Container'>
           <div className='Ingredients'>
-              {ingredientsForBurger.map(ingredient => (
-                <div className={'Products'} key={ingredient.id}>
-                    <img src={ingredient.image} alt={ingredient.name}/>
-                    <p>{ingredient.name}: Price = {ingredient.price}</p>
-                </div>
-              ))}
+              {ingredientsForBurger.map(ingredient => {
+                  const totalIngredient = ingredients.find(
+                        product => product.name === ingredient.name
+                  );
+                  return (
+                      <div className={'Products'} key={ingredient.id}>
+                          <img src={ingredient.image} alt={ingredient.name} onClick={() => addIngredients(ingredient.name)}/>
+                          <p>{ingredient.name}: Price = {ingredient.price}</p>
+                          <p>X:{totalIngredient?.count}</p>
+                          <button className={'Button'} onClick={() => removeIngredients(ingredient.name)}>Delete</button>
+                      </div>
+                      )
+              })}
+
           </div>
           <div className="Burger">
               <div className="BreadTop">
                   <div className="Seeds1"></div>
                   <div className="Seeds2"></div>
               </div>
-              <div className="Meat"></div>
               <div className="BreadBottom"></div>
           </div>
       </div>
