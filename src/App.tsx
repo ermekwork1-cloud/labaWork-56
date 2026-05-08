@@ -53,13 +53,33 @@ const App = () => {
         }))
     }
 
-  return (
+    const addBurger = ingredients.map((ingredient) => {
+        const arrBurgers = []
+        for (let i = 0; i < ingredient.count; i++) {
+           arrBurgers.push(<div className={ingredient.name} key={crypto.randomUUID()}></div>)
+        }
+        return arrBurgers;
+    })
+
+    const sum = ingredients.reduce((acc, product) => {
+
+        const ingredientPrice = ingredientsForBurger.find(ingredient => ingredient.name === product.name);
+
+        if (!ingredientPrice) {
+            return acc;
+        }
+
+        return acc + ingredientPrice.price * product.count;
+
+    }, 30);
+
+    return (
       <div className='Container'>
           <div className='Ingredients'>
               {ingredientsForBurger.map(ingredient => {
-                  const totalIngredient = ingredients.find(
-                        product => product.name === ingredient.name
-                  );
+                  const totalIngredient = ingredients.find(product => {
+                     return (product.name === ingredient.name)
+                  });
                   return (
                       <div className={'Products'} key={ingredient.id}>
                           <img src={ingredient.image} alt={ingredient.name} onClick={() => addIngredients(ingredient.name)}/>
@@ -69,14 +89,15 @@ const App = () => {
                       </div>
                       )
               })}
-
           </div>
           <div className="Burger">
               <div className="BreadTop">
                   <div className="Seeds1"></div>
                   <div className="Seeds2"></div>
               </div>
+              {addBurger}
               <div className="BreadBottom"></div>
+              <p>{sum} KGZ</p>
           </div>
       </div>
 
